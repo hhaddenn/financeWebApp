@@ -124,7 +124,13 @@ Indentation of tracked files (files indented with tabs only / spaces only / mixe
 - [ ] Review translation key naming conventions.
 - [x] Improve translation organization: `pt.js`/`en.js` converted to `pt.json`/`en.json`, one file per language (`93dc542`).
 - [x] Evaluate automated translation validation: `locales.test.js` checks pt/en parity and that literal `t()` keys exist.
-- [ ] Improve translation maintenance workflows: `check_translations` reports missing keys against `en.json` (`93dc542`); `--fix` translates them with Argos (imported only with `--fix`, model downloaded only if missing) and writes them in `en.json` key order. Machine translations are reviewed in the diff before committing. It also reports categories and subcategories from `backend/finance/data/categories.json` (the seed file, not the database) that have no key in `en.json`. Still to do: `--language` creates a new language (7e).
+- [ ] Improve translation maintenance workflows: `check_translations` reports missing keys against `en.json` (`93dc542`); `--fix` translates them with Argos (imported only with `--fix`, model downloaded only if missing) and writes them in `en.json` key order. Machine translations are reviewed in the diff before committing. It also reports categories and subcategories from `backend/finance/data/categories.json` (the seed file, not the database) that have no key in `en.json`. `--language <code>` creates a new language file translated from `en.json` (it refuses to overwrite an existing file and checks the Argos model before writing).
+- [ ] Support new languages in the app. Adding a locale file is not enough; the language list is hard-coded in several places:
+    - `backend/finance/models.py`: `UserSettings.language` choices (needs a migration) and the serializer `ChoiceField`;
+    - `frontend/src/context/PreferencesContext.jsx`: `["pt", "en"]` in three places and the static `pt.json`/`en.json` imports;
+    - `frontend/src/components/common/LanguageSwitcher.jsx`: fixed PT and EN buttons;
+    - about 20 components with `language === "pt" ? "pt-PT" : "en-US"` for dates and numbers (and `date-fns` locales in two dialogs).
+      One list of supported languages, used by both the backend and the frontend, should replace these.
 - [ ] Evaluate tooling only where it offers measurable benefits.
 - [ ] Validate both supported languages after changes.
 

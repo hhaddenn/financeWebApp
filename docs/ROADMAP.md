@@ -10,14 +10,14 @@ This file is the index. Each phase has its own file in [`roadmap/`](roadmap/) wi
 
 ## Phases
 
-| Phase | Topic                                         | Status                                                    | File                                                            |
-| ----- | --------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------- |
-| 1     | Initial bug fixes                             | Complete                                                  | [phase-1-bug-fixes.md](roadmap/phase-1-bug-fixes.md)           |
-| 2     | User experience and preferences               | Complete                                                  | [phase-2-ux-preferences.md](roadmap/phase-2-ux-preferences.md) |
-| 3     | Dashboard and UX improvements                 | Complete                                                  | [phase-3-dashboard-ux.md](roadmap/phase-3-dashboard-ux.md)     |
-| 4     | Infrastructure, deployment and backups        | Reopened for 4.5: cutover done, observation and cleanup   | [phase-4-infrastructure.md](roadmap/phase-4-infrastructure.md) |
-| 5     | Code quality, refactoring and optimization    | In progress                                               | [phase-5-code-quality.md](roadmap/phase-5-code-quality.md)     |
-| 6     | Budgets, reports, CSV/Excel, vehicles         | Future (backlog)                                          | [phase-6-new-features.md](roadmap/phase-6-new-features.md)     |
+| Phase | Topic                                      | Status                                                  | File                                                           |
+| ----- | ------------------------------------------ | ------------------------------------------------------- | -------------------------------------------------------------- |
+| 1     | Initial bug fixes                          | Complete                                                | [phase-1-bug-fixes.md](roadmap/phase-1-bug-fixes.md)           |
+| 2     | User experience and preferences            | Complete                                                | [phase-2-ux-preferences.md](roadmap/phase-2-ux-preferences.md) |
+| 3     | Dashboard and UX improvements              | Complete                                                | [phase-3-dashboard-ux.md](roadmap/phase-3-dashboard-ux.md)     |
+| 4     | Infrastructure, deployment and backups     | Reopened for 4.5: cutover done, observation and cleanup | [phase-4-infrastructure.md](roadmap/phase-4-infrastructure.md) |
+| 5     | Code quality, refactoring and optimization | In progress                                             | [phase-5-code-quality.md](roadmap/phase-5-code-quality.md)     |
+| 6     | Budgets, reports, CSV/Excel, vehicles      | Future (backlog)                                        | [phase-6-new-features.md](roadmap/phase-6-new-features.md)     |
 
 Also: [Development workflow](roadmap/workflow.md) (rules for every phase) and [Decisions log](roadmap/decisions-log.md).
 
@@ -29,7 +29,7 @@ Also: [Development workflow](roadmap/workflow.md) (rules for every phase) and [D
 **Current:** Phase 5 — Code Quality, Refactoring, and Optimization (5.A complete, formatting rollout done)  
 **Future:** Phase 6 — Budgets, Monthly Reports, CSV/Excel, and Vehicle Management
 
-**Immediate next action:** 5.C translation script: `check_translations --language <code>` creates a new language file (lesson 7e). The command already checks the seeded categories and translates missing keys with Argos.
+**Immediate next action:** 5.C: the `check_translations` script is complete (missing keys, seeded categories, `--fix` with Argos, `--language` for new files). Next 5.C item: support new languages in the app (one shared list of languages instead of `pt`/`en` hard-coded in the backend and about 20 frontend files).
 
 **Roadmap rule:** Do not reopen completed phases or begin Phase 6 until the relevant work is explicitly approved.
 
@@ -37,12 +37,12 @@ Also: [Development workflow](roadmap/workflow.md) (rules for every phase) and [D
 
 ## Open items
 
-| Phase | Item                                                                                         | When                         |
-| ----- | -------------------------------------------------------------------------------------------- | ---------------------------- |
-| 4.5   | Verify the first nightly run on the Stack worker (`financewebapp-celery-1`)                 | October 31, 2026             |
-| 4.5   | Find out why Komodo recreated `db` and `redis` during the deploy                             | When the deploy log is read  |
-| 4.5   | Confirm whether "Update available" runs the pre-deploy                                       | Next release                 |
-| 4.5   | Host cleanup, cleanup PR and new `docs/deployment-rollback.md`                               | After a few days of observation |
-| 5     | 5.C: `check_translations` `--fix`, Argos translation, `--language` for new languages         | Next code task               |
+| Phase | Item                                                                        | When                            |
+| ----- | --------------------------------------------------------------------------- | ------------------------------- |
+| 4.5   | Verify the first nightly run on the Stack worker (`financewebapp-celery-1`) | October 31, 2026                |
+| 4.5   | Find out why Komodo recreated `db` and `redis` during the deploy            | When the deploy log is read     |
+| 4.5   | Confirm whether "Update available" runs the pre-deploy                      | Next release                    |
+| 4.5   | Host cleanup, cleanup PR and new `docs/deployment-rollback.md`              | After a few days of observation |
+| 5     | 5.C: support new languages in the app (shared language list)                | Next code task                  |
 
 The details and checkboxes for each item live in the phase file.
