@@ -1,7 +1,7 @@
 import json
 
 from django.conf import settings
-from django.core.management.base import BaseCommand
+from django.core.management.base import BaseCommand, CommandError
 
 SOURCE_LANGUAGE = "en"
 
@@ -60,11 +60,12 @@ class Command(BaseCommand):
 
 			self.stdout.write(f"{file.stem}: {len(missing)} missing keys")
 			for key in missing:
+				self.install_model(file.stem)
 				self.stdout.write(f"  - {key}")
 
 			if options["fix"] and missing:
 				for key in missing:
-					target[key] = f"[{file.stem}] {source[key]}"
+					target[key] = self.translate(source[key], file.stem)
 
 				ordered = {key: target[key] for key in source if key in target}
 				extra = {
@@ -83,3 +84,44 @@ class Command(BaseCommand):
 	def save(self, path, data):
 		text = json.dumps(data, indent="\t", ensure_ascii=False)
 		path.write_text(text + "\n", encoding="utf-8")
+
+	def install_model(self, language):
+		"""Downloads the Argos model for SOURCE_LANGUAGE -> language if it is missing."""
+		try:
+			import argostranslate.package
+		except ImportError as error:
+			raise CommandError(
+				"Argos Translate is not installed. "
+				"Run: pip install -r requirements-translations.txt"
+			) from error
+
+		installed = argostranslate.package.get_installed_packages()
+		if any(
+			package.from_code == SOURCE_LANGUAGE and package.to_code == language
+			for package in installed
+		):
+			return
+
+		self.stdout.write(f"Downloading the {SOURCE_LANGUAGE} -> {language} model...")
+		argostranslate.package.update_package_index()
+		available = argostranslate.package.get_available_packages()
+		model = next(
+			(
+				package
+				for package in available
+				if package.from_code == SOURCE_LANGUAGE and package.to_code == language
+			),
+			None,
+		)
+
+		if model is None:
+			raise CommandError(
+				f"Argos has no model for {SOURCE_LANGUAGE} -> {language}."
+			)
+
+		argostranslate.package.install_from_path(model.download())
+
+	def translate(self, text, language):
+		import argostranslate.translate
+
+		return argostranslate.translate.translate(text, SOURCE_LANGUAGE, language)

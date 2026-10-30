@@ -29,7 +29,7 @@ Also: [Development workflow](roadmap/workflow.md) (rules for every phase) and [D
 **Current:** Phase 5 — Code Quality, Refactoring, and Optimization (5.A complete, formatting rollout done)  
 **Future:** Phase 6 — Budgets, Monthly Reports, CSV/Excel, and Vehicle Management
 
-**Immediate next action:** 5.C translation script: `check_translations --fix` translates the missing keys with Argos instead of a placeholder (lesson 7c). The command already reports missing keys and writes them in the right order.
+**Immediate next action:** 5.C translation script: `check_translations` also checks the database categories and subcategories (lesson 7d), then `--language` creates a new language (7e). `--fix` already translates missing keys with Argos.
 
 **Roadmap rule:** Do not reopen completed phases or begin Phase 6 until the relevant work is explicitly approved.
 
