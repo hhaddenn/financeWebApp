@@ -116,15 +116,15 @@ Indentation of tracked files (files indented with tabs only / spaces only / mixe
 
 ## 5.C — #21: Internationalization Tooling
 
-**Status: Pending**
+**Status: In progress**
 
-- [ ] Audit existing Portuguese and English translations.
-- [ ] Identify missing translation keys.
+- [x] Audit existing Portuguese and English translations.
+- [x] Identify missing translation keys (D1–D3 fixed in `9830aa6`, `a1c3d90`).
 - [ ] Identify unused translation keys.
 - [ ] Review translation key naming conventions.
-- [ ] Improve translation organization.
-- [ ] Evaluate automated translation validation.
-- [ ] Improve translation maintenance workflows.
+- [x] Improve translation organization: `pt.js`/`en.js` converted to `pt.json`/`en.json`, one file per language (`93dc542`).
+- [x] Evaluate automated translation validation: `locales.test.js` checks pt/en parity and that literal `t()` keys exist.
+- [ ] Improve translation maintenance workflows: `check_translations` reports missing keys against `en.json` (`93dc542`); `--fix` writes them in `en.json` key order with a placeholder text. Still to do: Argos translation and the category check (7c), `--language` creates a new language (7d).
 - [ ] Evaluate tooling only where it offers measurable benefits.
 - [ ] Validate both supported languages after changes.
 

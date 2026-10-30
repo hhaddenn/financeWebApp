@@ -29,7 +29,7 @@ Also: [Development workflow](roadmap/workflow.md) (rules for every phase) and [D
 **Current:** Phase 5 — Code Quality, Refactoring, and Optimization (5.A complete, formatting rollout done)  
 **Future:** Phase 6 — Budgets, Monthly Reports, CSV/Excel, and Vehicle Management
 
-**Immediate next action:** Convert `pt.js`/`en.js` to `pt.json`/`en.json` (5.C), then build the translation script. D1–D3 are fixed; D1 and D3 are covered by `locales.test.js`.
+**Immediate next action:** 5.C translation script: `check_translations --fix` translates the missing keys with Argos instead of a placeholder (lesson 7c). The command already reports missing keys and writes them in the right order.
 
 **Roadmap rule:** Do not reopen completed phases or begin Phase 6 until the relevant work is explicitly approved.
 
@@ -43,6 +43,6 @@ Also: [Development workflow](roadmap/workflow.md) (rules for every phase) and [D
 | 4.5   | Find out why Komodo recreated `db` and `redis` during the deploy                             | When the deploy log is read  |
 | 4.5   | Confirm whether "Update available" runs the pre-deploy                                       | Next release                 |
 | 4.5   | Host cleanup, cleanup PR and new `docs/deployment-rollback.md`                               | After a few days of observation |
-| 5     | 5.C: convert the locale files to JSON, then the translation script                           | Next code task               |
+| 5     | 5.C: `check_translations` `--fix`, Argos translation, `--language` for new languages         | Next code task               |
 
 The details and checkboxes for each item live in the phase file.
