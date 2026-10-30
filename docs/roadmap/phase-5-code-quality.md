@@ -124,7 +124,7 @@ Indentation of tracked files (files indented with tabs only / spaces only / mixe
 - [ ] Review translation key naming conventions.
 - [x] Improve translation organization: `pt.js`/`en.js` converted to `pt.json`/`en.json`, one file per language (`93dc542`).
 - [x] Evaluate automated translation validation: `locales.test.js` checks pt/en parity and that literal `t()` keys exist.
-- [ ] Improve translation maintenance workflows: `check_translations` reports missing keys against `en.json` (`93dc542`); `--fix` translates them with Argos (imported only with `--fix`, model downloaded only if missing) and writes them in `en.json` key order. Machine translations are reviewed in the diff before committing. Still to do: check the database categories and subcategories (7d), `--language` creates a new language (7e).
+- [ ] Improve translation maintenance workflows: `check_translations` reports missing keys against `en.json` (`93dc542`); `--fix` translates them with Argos (imported only with `--fix`, model downloaded only if missing) and writes them in `en.json` key order. Machine translations are reviewed in the diff before committing. It also reports categories and subcategories from `backend/finance/data/categories.json` (the seed file, not the database) that have no key in `en.json`. Still to do: `--language` creates a new language (7e).
 - [ ] Evaluate tooling only where it offers measurable benefits.
 - [ ] Validate both supported languages after changes.
 

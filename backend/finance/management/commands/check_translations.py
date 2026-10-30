@@ -4,6 +4,7 @@ from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 
 SOURCE_LANGUAGE = "en"
+CATEGORIES_FILE = settings.BASE_DIR / "finance" / "data" / "categories.json"
 
 
 def flatten_keys(data, prefix=""):
@@ -37,6 +38,11 @@ def unflatten_keys(flat):
 	return nested
 
 
+def category_key(name):
+	"""Turns "Mobile Phone" into "MobilePhone", like normalizeTranslationKey in the frontend."""
+	return "".join(name.split())
+
+
 class Command(BaseCommand):
 	help = "Reports frontend translation keys missing from each language."
 
@@ -50,6 +56,7 @@ class Command(BaseCommand):
 	def handle(self, *args, **options):
 		locales = settings.BASE_DIR.parent / "frontend" / "src" / "locales"
 		source = flatten_keys(self.load(locales / f"{SOURCE_LANGUAGE}.json"))
+		self.check_categories(source)
 
 		for file in sorted(locales.glob("*.json")):
 			if file.stem == SOURCE_LANGUAGE:
@@ -80,6 +87,22 @@ class Command(BaseCommand):
 
 	def load(self, path):
 		return json.loads(path.read_text(encoding="utf-8"))
+
+	def check_categories(self, source):
+		"""Reports seeded categories and subcategories with no key in the source language."""
+		keys = []
+
+		for category in self.load(CATEGORIES_FILE):
+			keys.append(f"categories.{category_key(category['name'])}")
+
+			for subcategory in category["subcategories"]:
+				keys.append(f"subcategories.{category_key(subcategory['name'])}")
+
+		missing = [key for key in keys if key not in source]
+
+		self.stdout.write(f"{SOURCE_LANGUAGE}: {len(missing)} missing category keys")
+		for key in missing:
+			self.stdout.write(f"  - {key}")
 
 	def save(self, path, data):
 		text = json.dumps(data, indent="\t", ensure_ascii=False)
