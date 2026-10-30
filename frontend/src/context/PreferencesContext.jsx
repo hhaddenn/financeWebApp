@@ -11,8 +11,8 @@ import {
 import { getSettings, updateSettings } from "@/api/settings";
 import { useAuth } from "@/features/auth/AuthContext";
 
-import pt from "@/locales/pt";
-import en from "@/locales/en";
+import pt from "@/locales/pt.json";
+import en from "@/locales/en.json";
 
 const translations = {
 	pt,

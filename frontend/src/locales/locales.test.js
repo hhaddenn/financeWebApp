@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import en from "./en";
-import pt from "./pt";
+import en from "./en.json";
+import pt from "./pt.json";
 
 // Turns { common: { save: "..." } } into ["common.save"].
 function flattenKeys(object, prefix = "") {
