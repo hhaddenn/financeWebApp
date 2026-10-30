@@ -98,6 +98,8 @@ class Command(BaseCommand):
 			for subcategory in category["subcategories"]:
 				keys.append(f"subcategories.{category_key(subcategory['name'])}")
 
+		keys = list(dict.fromkeys(keys))
+
 		missing = [key for key in keys if key not in source]
 
 		self.stdout.write(f"{SOURCE_LANGUAGE}: {len(missing)} missing category keys")
