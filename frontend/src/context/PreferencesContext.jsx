@@ -11,13 +11,15 @@ import {
 import { getSettings, updateSettings } from "@/api/settings";
 import { useAuth } from "@/features/auth/AuthContext";
 
-import pt from "@/locales/pt.json";
-import en from "@/locales/en.json";
+import {
+	DEFAULT_LANGUAGE,
+	LANGUAGES,
+	isSupportedLanguage,
+} from "@/locales/languages";
 
-const translations = {
-	pt,
-	en,
-};
+const translations = Object.fromEntries(
+	LANGUAGES.map((language) => [language.code, language.messages]),
+);
 
 const PreferencesContext = createContext(null);
 
@@ -35,7 +37,9 @@ export function PreferencesProvider({ children }) {
 	const [language, setLanguageState] = useState(() => {
 		const savedLanguage = localStorage.getItem("financeapp.language");
 
-		return ["pt", "en"].includes(savedLanguage) ? savedLanguage : "pt";
+		return isSupportedLanguage(savedLanguage)
+			? savedLanguage
+			: DEFAULT_LANGUAGE;
 	});
 	const [theme, setThemeState] = useState(() => {
 		const savedTheme = localStorage.getItem("financeapp.theme");
@@ -75,17 +79,17 @@ export function PreferencesProvider({ children }) {
 				const savedLanguage = localStorage.getItem(
 					"financeapp.language",
 				);
-				const localLanguage = ["pt", "en"].includes(savedLanguage)
+				const localLanguage = isSupportedLanguage(savedLanguage)
 					? savedLanguage
-					: "pt";
+					: DEFAULT_LANGUAGE;
 				const backendTheme = ["light", "dark", "system"].includes(
 					settings.theme,
 				)
 					? settings.theme
 					: "system";
-				const backendLanguage = ["pt", "en"].includes(settings.language)
+				const backendLanguage = isSupportedLanguage(settings.language)
 					? settings.language
-					: "pt";
+					: DEFAULT_LANGUAGE;
 				if (
 					localTheme !== backendTheme ||
 					localLanguage !== backendLanguage
