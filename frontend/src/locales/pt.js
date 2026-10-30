@@ -55,6 +55,9 @@ const pt = {
 		suggestionPlaceholder: "Conta-nos a tua ideia...",
 		sending: "A enviar...",
 		send: "Enviar",
+		messageRequired: "Escreve uma mensagem.",
+		messageTooLong: "A mensagem pode ter no máximo 2000 caracteres.",
+		sendError: "Não foi possível enviar a mensagem. Tenta novamente.",
 	},
 
 	auth: {
@@ -105,6 +108,12 @@ const pt = {
 		signUp: "Criar conta",
 		showPassword: "Mostrar palavra-passe",
 		hidePassword: "Ocultar palavra-passe",
+		usernameRequired: "O nome de utilizador é obrigatório.",
+		emailRequired: "O email é obrigatório.",
+		passwordRequired: "A palavra-passe é obrigatória.",
+		invalidUsername: "Introduz um nome de utilizador válido.",
+		invalidEmail: "Introduz um email válido.",
+		invalidPassword: "Introduz uma palavra-passe válida.",
 	},
 
 	settings: {
@@ -270,6 +279,7 @@ const pt = {
 		DonationsReceived: "Doações Recebidas",
 		ProductRefund: "Reembolso do Produto",
 		TaxRefund: "Reembolsos Fiscais",
+		Coffee: "Café",
 		Other: "Outros",
 		MealAllowance: "Subsídio de Refeição",
 		MobilePhone: "Telemóvel",
@@ -398,6 +408,23 @@ const pt = {
 		of: "de",
 		previous: "Anterior",
 		next: "Seguinte",
+
+		invalidType: "Escolhe receita, despesa ou transferência.",
+		dateRequired: "A data é obrigatória.",
+		invalidDate: "Introduz uma data válida.",
+		nameTooLong: "O nome pode ter no máximo 50 caracteres.",
+		accountRequired: "Escolhe uma conta.",
+		invalidAmount: "Introduz um valor maior que 0 e até 99 999 999,99.",
+		transferAccountRequired: "Escolhe a conta de destino.",
+		sameTransferAccount:
+			"A conta de origem e a de destino têm de ser diferentes.",
+		counterpartyTooLong: "A contraparte pode ter no máximo 255 caracteres.",
+		invalidAmountToReceive:
+			"O valor a receber tem de estar entre 0 e o valor da transação.",
+		invalidSubcategory:
+			"Escolhe uma subcategoria da categoria selecionada.",
+		saveError: "Não foi possível guardar a transação. Tenta novamente.",
+		saving: "A guardar...",
 	},
 
 	recurringTransactions: {
@@ -458,6 +485,7 @@ const pt = {
 
 		addExpense: "Despesa recorrente",
 		addIncome: "Receita recorrente",
+		incomeExpenses: "Receitas e despesas",
 		expenseDescription: "Pagamento periódico",
 		incomeDescription: "Recebimento periódico",
 
@@ -533,6 +561,9 @@ const pt = {
 			"Esta ação não pode ser anulada. Todas as transações associadas a esta conta serão eliminadas.",
 		deleting: "A eliminar...",
 		errorTitle: "Ocorreu um erro",
+		nameTooLong: "O nome da conta pode ter no máximo 50 caracteres.",
+		invalidBalance: "Introduz um saldo entre -999 999 999 e 999 999 999.",
+		invalidIcon: "Escolhe um ícone da lista.",
 
 		icons: {
 			bank: "Banco",

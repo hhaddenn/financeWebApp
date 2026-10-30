@@ -54,6 +54,9 @@ const en = {
 		suggestionPlaceholder: "Tell us about your idea...",
 		sending: "Sending...",
 		send: "Send",
+		messageRequired: "Write a message.",
+		messageTooLong: "The message can have at most 2000 characters.",
+		sendError: "Could not send the message. Please try again.",
 	},
 
 	auth: {
@@ -103,6 +106,12 @@ const en = {
 		signUp: "Sign up",
 		showPassword: "Show password",
 		hidePassword: "Hide password",
+		usernameRequired: "The username is required.",
+		emailRequired: "The email is required.",
+		passwordRequired: "The password is required.",
+		invalidUsername: "Enter a valid username.",
+		invalidEmail: "Enter a valid email address.",
+		invalidPassword: "Enter a valid password.",
 	},
 
 	settings: {
@@ -394,6 +403,24 @@ const en = {
 		of: "of",
 		previous: "Previous",
 		next: "Next",
+
+		invalidType: "Choose income, expense or transfer.",
+		dateRequired: "The date is required.",
+		invalidDate: "Enter a valid date.",
+		nameTooLong: "The name can have at most 50 characters.",
+		accountRequired: "Choose an account.",
+		invalidAmount:
+			"Enter an amount greater than 0 and up to 99,999,999.99.",
+		transferAccountRequired: "Choose the destination account.",
+		sameTransferAccount:
+			"The source and destination accounts must be different.",
+		counterpartyTooLong:
+			"The counterparty can have at most 255 characters.",
+		invalidAmountToReceive:
+			"The amount to receive must be between 0 and the transaction amount.",
+		invalidSubcategory: "Choose a subcategory from the selected category.",
+		saveError: "Could not save the transaction. Please try again.",
+		saving: "Saving...",
 	},
 
 	recurringTransactions: {
@@ -529,6 +556,9 @@ const en = {
 			"This action cannot be undone. All transactions associated with this account will be deleted.",
 		deleting: "Deleting...",
 		errorTitle: "An error occurred",
+		nameTooLong: "The account name can have at most 50 characters.",
+		invalidBalance: "Enter a balance between -999,999,999 and 999,999,999.",
+		invalidIcon: "Choose an icon from the list.",
 
 		icons: {
 			bank: "Bank",

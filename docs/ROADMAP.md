@@ -29,7 +29,7 @@ Also: [Development workflow](roadmap/workflow.md) (rules for every phase) and [D
 **Current:** Phase 5 — Code Quality, Refactoring, and Optimization (5.A complete, formatting rollout done)  
 **Future:** Phase 6 — Budgets, Monthly Reports, CSV/Excel, and Vehicle Management
 
-**Immediate next action:** Fix D1–D3 and add an automated locale test (5.C + 5.G).
+**Immediate next action:** Fix D2 (hardcoded English messages in `RecurringTransactionDialog.jsx`). D1 and D3 are fixed and covered by `locales.test.js`.
 
 **Roadmap rule:** Do not reopen completed phases or begin Phase 6 until the relevant work is explicitly approved.
 
@@ -43,6 +43,6 @@ Also: [Development workflow](roadmap/workflow.md) (rules for every phase) and [D
 | 4.5   | Find out why Komodo recreated `db` and `redis` during the deploy                             | When the deploy log is read  |
 | 4.5   | Confirm whether "Update available" runs the pre-deploy                                       | Next release                 |
 | 4.5   | Host cleanup, cleanup PR and new `docs/deployment-rollback.md`                               | After a few days of observation |
-| 5     | 5.C + 5.G: fix D1–D3 and add an automated locale test                                        | Next code task               |
+| 5     | 5.C: fix D2 (hardcoded English in the recurring transaction dialog)                          | Next code task               |
 
 The details and checkboxes for each item live in the phase file.
