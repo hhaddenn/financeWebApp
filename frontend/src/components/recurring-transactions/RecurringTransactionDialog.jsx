@@ -234,7 +234,7 @@ export default function RecurringTransactionDialog({
 
 				console.error("Failed to load accounts", requestError);
 
-				setError("Could not load accounts.");
+				setError(t("recurringTransactions.dialog.loadAccountsError"));
 			}
 		};
 
@@ -243,7 +243,7 @@ export default function RecurringTransactionDialog({
 		return () => {
 			cancelled = true;
 		};
-	}, [open, language]);
+	}, [open, language, t]);
 
 	/*
 	 * Load categories for the selected transaction type,
@@ -281,7 +281,7 @@ export default function RecurringTransactionDialog({
 
 				console.error("Failed to load categories", requestError);
 
-				setError("Could not load categories.");
+				setError(t("recurringTransactions.dialog.loadCategoriesError"));
 			}
 		};
 
@@ -290,7 +290,7 @@ export default function RecurringTransactionDialog({
 		return () => {
 			cancelled = true;
 		};
-	}, [open, categoryType]);
+	}, [open, categoryType, t]);
 
 	/*
 	 * When editing, recurring API may return subcategory as only an ID.
@@ -414,18 +414,18 @@ export default function RecurringTransactionDialog({
 		const amount = Number(form.amount);
 
 		if (!Number.isFinite(amount) || amount <= 0) {
-			setError("Enter a valid amount.");
+			setError(t("recurringTransactions.dialog.invalidAmount"));
 			return;
 		}
 
 		if (!form.account_id) {
-			setError("Choose an account.");
+			setError(t("recurringTransactions.dialog.accountRequired"));
 			return;
 		}
 
 		if (form.frequency === "weekly") {
 			if (form.day_of_week === "") {
-				setError("Choose a weekday.");
+				setError(t("recurringTransactions.dialog.weekdayRequired"));
 				return;
 			}
 		}
@@ -434,12 +434,12 @@ export default function RecurringTransactionDialog({
 			(form.frequency === "monthly" || form.frequency === "yearly") &&
 			form.day_of_month === ""
 		) {
-			setError("Choose a day of the month.");
+			setError(t("recurringTransactions.dialog.dayRequired"));
 			return;
 		}
 
 		if (form.frequency === "yearly" && form.month === "") {
-			setError("Choose a month.");
+			setError(t("recurringTransactions.dialog.monthRequired"));
 			return;
 		}
 
@@ -484,10 +484,10 @@ export default function RecurringTransactionDialog({
 				if (typeof firstError === "string") {
 					setError(firstError);
 				} else {
-					setError("Could not save recurring transaction.");
+					setError(t("recurringTransactions.dialog.saveError"));
 				}
 			} else {
-				setError("Could not save recurring transaction.");
+				setError(t("recurringTransactions.dialog.saveError"));
 			}
 		} finally {
 			setSaving(false);

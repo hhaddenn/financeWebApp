@@ -68,7 +68,7 @@ Indentation of tracked files (files indented with tabs only / spaces only / mixe
 #### Confirmed defects
 
 - **D1 — Missing translation keys.** 25 keys used through literal `t("...")` calls do not exist in either `pt.js` or `en.js`. `t()` falls back to the key path, so users see raw text such as `transactions.saving`. Affected: `TransactionDialog.jsx` (validation messages, saving state), `RegisterForm.jsx`, `LoginForm.jsx`, `FeedbackDialog.jsx`, `section-cards.jsx` (account validation). Introduced together with the client-side validation in commit `bb194c1`. **Fixed October 30, 2026:** all 25 keys added to `en.js` and `pt.js`, written as user-facing messages. `locales.test.js` now fails when a literal `t("...")` key is missing.
-- **D2 — Hardcoded English in the recurring transaction dialog.** `RecurringTransactionDialog.jsx` sets 9 English-only error messages (loading, validation, save), although matching keys already exist under `recurringTransactions.dialog.*`. Portuguese users see English errors.
+- **D2 — Hardcoded English in the recurring transaction dialog.** `RecurringTransactionDialog.jsx` sets 9 English-only error messages (loading, validation, save), although matching keys already exist under `recurringTransactions.dialog.*`. Portuguese users see English errors. **Fixed October 30, 2026:** all 9 messages now use the existing `recurringTransactions.dialog.*` keys; `t` was added to the two affected `useEffect` dependency lists.
 - **D3 — Locale parity.** `subcategories.Coffee` and `recurringTransactions.incomeExpenses` exist only in `en.js`. **Fixed October 30, 2026:** both keys added to `pt.js`, and `frontend/src/locales/locales.test.js` now fails when `pt` and `en` keys differ.
 
 #### Significant risks
