@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { LANGUAGES } from "./languages";
 import en from "./en.json";
 import pt from "./pt.json";
 
@@ -69,5 +70,15 @@ describe("locales", () => {
 			.sort();
 
 		expect(missing).toEqual([]);
+	});
+
+	it("every locale file is in LANGUAGES", () => {
+		const files = readdirSync(import.meta.dirname)
+			.filter((file) => file.endsWith(".json"))
+			.map((file) => file.replace(".json", ""));
+
+		const codes = LANGUAGES.map((language) => language.code);
+
+		expect(codes.sort()).toEqual(files.sort());
 	});
 });

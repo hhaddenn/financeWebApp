@@ -131,6 +131,11 @@ Indentation of tracked files (files indented with tabs only / spaces only / mixe
     - `frontend/src/components/common/LanguageSwitcher.jsx`: fixed PT and EN buttons;
     - about 20 components with `language === "pt" ? "pt-PT" : "en-US"` for dates and numbers (and `date-fns` locales in two dialogs).
       One list of supported languages, used by both the backend and the frontend, should replace these.
+    - [x] 8a: `frontend/src/locales/languages.js` lists the supported languages (`findLanguage`, `isSupportedLanguage`, `getLocale`); a test requires every locale file to be listed.
+    - [ ] 8b: `PreferencesContext` and `LanguageSwitcher` use the list.
+    - [ ] 8c: components use `getLocale(language)` instead of `language === "pt" ? "pt-PT" : "en-US"`.
+    - [ ] 8d: the backend has its own language list (model choices, serializer, migration), checked against the frontend list by a test.
+    - Out of scope: news content has `*_pt` database fields; translating database content is a separate problem.
 - [ ] Evaluate tooling only where it offers measurable benefits.
 - [ ] Validate both supported languages after changes.
 
