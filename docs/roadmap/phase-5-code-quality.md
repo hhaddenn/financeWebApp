@@ -133,8 +133,9 @@ Indentation of tracked files (files indented with tabs only / spaces only / mixe
       One list of supported languages, used by both the backend and the frontend, should replace these.
     - [x] 8a: `frontend/src/locales/languages.js` lists the supported languages (`findLanguage`, `isSupportedLanguage`, `getLocale`); a test requires every locale file to be listed.
     - [x] 8b: `PreferencesContext` and `LanguageSwitcher` use the list (one button per language).
-    - [ ] 8c: components use `getLocale(language)` instead of `language === "pt" ? "pt-PT" : "en-US"`.
-    - [ ] 8d: the backend has its own language list (model choices, serializer, migration), checked against the frontend list by a test.
+    - [x] 8c: components use `getLocale(language)` instead of `language === "pt" ? "pt-PT" : "en-US"` (21 places in 12 files; the chart's `en-GB` became `en-US`, which gives the same month and weekday names).
+    - [ ] 8d: the `date-fns` locale (`pt`/`enUS`) in the transaction dialog and filters, and the chart's week letter (`"S"`/`"W"`), come from the language list or the locale files.
+    - [ ] 8e: the backend has its own language list (model choices, serializer, migration), checked against the frontend list by a test.
     - Out of scope: news content has `*_pt` database fields; translating database content is a separate problem.
 - [ ] Evaluate tooling only where it offers measurable benefits.
 - [ ] Validate both supported languages after changes.

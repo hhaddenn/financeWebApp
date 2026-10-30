@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 
 import { usePreferences } from "@/context/PreferencesContext";
+import { getLocale } from "@/locales/languages";
 
 function formatDate(value, language) {
 	if (!value) {
@@ -12,9 +13,7 @@ function formatDate(value, language) {
 
 	const date = new Date(`${value}T00:00:00`);
 
-	return new Intl.DateTimeFormat(
-		language === "pt" ? "pt-PT" : "en-US",
-	).format(date);
+	return new Intl.DateTimeFormat(getLocale(language)).format(date);
 }
 
 function getSchedule(transaction, t) {

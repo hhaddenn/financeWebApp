@@ -16,6 +16,7 @@ import {
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { usePreferences } from "@/context/PreferencesContext";
+import { getLocale } from "@/locales/languages";
 
 import { getLocalizedNewsField } from "@/lib/newsTranslations";
 
@@ -106,9 +107,7 @@ export default function NewsDetail() {
 										{new Date(
 											news.created_at,
 										).toLocaleDateString(
-											language === "pt"
-												? "pt-PT"
-												: "en-US",
+											getLocale(language),
 										)}
 									</CardDescription>
 								</CardHeader>

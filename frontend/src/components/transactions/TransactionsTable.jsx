@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/table";
 
 import { usePreferences } from "@/context/PreferencesContext";
+import { getLocale } from "@/locales/languages";
 
 export function TransactionsTable({
 	transactions = [],
@@ -31,7 +32,7 @@ export function TransactionsTable({
 	const { language, t, translateCategory, translateSubcategory } =
 		usePreferences();
 
-	const locale = language === "pt" ? "pt-PT" : "en-US";
+	const locale = getLocale(language);
 
 	const formatDate = (date) => {
 		if (!date) {

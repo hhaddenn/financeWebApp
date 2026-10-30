@@ -45,6 +45,7 @@ import {
 } from "@/api/accounts";
 
 import { usePreferences } from "@/context/PreferencesContext";
+import { getLocale } from "@/locales/languages";
 import { buildAccountPayload } from "@/utils/accountPayload";
 
 import { getSettings } from "@/api/settings";
@@ -103,8 +104,6 @@ const DEFAULT_FORM = {
 
 export function SectionCards({ onAccountDeleted }) {
 	const { language, t } = usePreferences();
-
-	const locale = language === "pt" ? "pt-PT" : "en-US";
 
 	const [accounts, setAccounts] = useState([]);
 	const [loading, setLoading] = useState(true);
@@ -328,6 +327,7 @@ export function SectionCards({ onAccountDeleted }) {
 		}
 	};
 
+	const locale = getLocale(language);
 	const formattedCurrency = new Intl.NumberFormat(locale, {
 		style: "currency",
 		currency: "EUR",
@@ -338,7 +338,7 @@ export function SectionCards({ onAccountDeleted }) {
 	}
 
 	const sortedAccounts = [...accounts].sort((a, b) =>
-		a.name.localeCompare(b.name, language === "pt" ? "pt-PT" : "en-US", {
+		a.name.localeCompare(b.name, locale, {
 			sensitivity: "base",
 		}),
 	);

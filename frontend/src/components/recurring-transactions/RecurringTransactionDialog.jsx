@@ -42,6 +42,7 @@ import {
 
 import { iconMap } from "@/lib/icons";
 import { usePreferences } from "@/context/PreferencesContext";
+import { getLocale } from "@/locales/languages";
 
 const MAX_NAME_LENGTH = 50;
 const MAX_COUNTERPARTY_LENGTH = 255;
@@ -216,7 +217,7 @@ export default function RecurringTransactionDialog({
 					return;
 				}
 
-				const sortLocale = language === "pt" ? "pt-PT" : "en-US";
+				const sortLocale = getLocale(language);
 
 				const sortedAccounts = Array.isArray(accountsData)
 					? [...accountsData].sort((a, b) =>
@@ -339,7 +340,7 @@ export default function RecurringTransactionDialog({
 		(a, b) =>
 			translateSubcategory(a.name).localeCompare(
 				translateSubcategory(b.name),
-				language === "pt" ? "pt-PT" : "en-US",
+				getLocale(language),
 				{ sensitivity: "base" },
 			),
 	);
@@ -497,7 +498,7 @@ export default function RecurringTransactionDialog({
 	const sortedCategories = [...categories].sort((a, b) =>
 		translateCategory(a.name).localeCompare(
 			translateCategory(b.name),
-			language === "pt" ? "pt-PT" : "en-US",
+			getLocale(language),
 			{ sensitivity: "base" },
 		),
 	);
