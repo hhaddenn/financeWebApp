@@ -52,11 +52,27 @@ class Command(BaseCommand):
 			action="store_true",
 			help="Add the missing keys to each language file.",
 		)
+		parser.add_argument(
+			"--language",
+			help="Create a new language file, e.g. --language fr.",
+		)
 
 	def handle(self, *args, **options):
 		locales = settings.BASE_DIR.parent / "frontend" / "src" / "locales"
 		source = flatten_keys(self.load(locales / f"{SOURCE_LANGUAGE}.json"))
 		self.check_categories(source)
+
+		language = options["language"]
+		fix = bool(options["fix"] or language)
+
+		if language:
+			new_file = locales / f"{language}.json"
+
+			if new_file.exists():
+				raise CommandError(f"{new_file.name} already exists.")
+
+			self.install_model(language)
+			self.save(new_file, {})
 
 		for file in sorted(locales.glob("*.json")):
 			if file.stem == SOURCE_LANGUAGE:
@@ -67,10 +83,10 @@ class Command(BaseCommand):
 
 			self.stdout.write(f"{file.stem}: {len(missing)} missing keys")
 			for key in missing:
-				self.install_model(file.stem)
 				self.stdout.write(f"  - {key}")
 
-			if options["fix"] and missing:
+			if fix and missing:
+				self.install_model(file.stem)
 				for key in missing:
 					target[key] = self.translate(source[key], file.stem)
 
