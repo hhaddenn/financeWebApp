@@ -1,6 +1,6 @@
 # PHASE 7 — Shared Accounts through sesame (OIDC)
 
-**Status: NEXT — approved December 4, 2026. Runs before Phase 6. 7.A starts now; 7.C waits until sesame is in production.**
+**Status: NEXT — approved December 4, 2026. Runs before Phase 6. 7.A is deferred (risk accepted, see below); 7.B to 7.D wait until sesame is in production.**
 
 ## Objective
 
@@ -16,10 +16,21 @@ This app becomes an OIDC client. Its own data (transactions, categories, setting
 - **sesame M4** (sesame in production) before 7.C reaches production.
 - **7.B** is done together with sesame tasks 37–41 (migration plan, export, import, rehearsal, migration day).
 
-## 7.A — Before sesame (can start now)
+## 7.A — Auth endpoints until sesame takes over
 
-- [ ] Rate-limit the auth endpoints, which have no throttling today: login, login code verification, register, email verification, password reset request and confirm, email change. Per real client IP (`CF-Connecting-IP`) and per account, with tests. This is a production security gap regardless of sesame: password guessing is unlimited, and every login attempt sends an email.
+**Decision (December 4, 2026): no rate limiting in this app; the risk is accepted until 7.D.** The auth endpoints have no throttling today (login, login code verification, register, email verification, password reset request and confirm, email change). Rate limiting is built once, in sesame (sesame task 14), and these endpoints are deleted in 7.D, so code added here would be thrown away.
+
+What is accepted until 7.D:
+
+- Unlimited password guessing on login. The email code still blocks the login itself, but a guessed password would carry over to sesame with the migrated hash.
+- Unlimited password reset emails to a known address, which also uses the Resend quota (and could block legitimate login codes).
+- CPU load on the Pi from many login attempts (each one computes a slow password hash), shared with the other apps on the Pi.
+
+Steps:
+
+- [ ] Optional mitigation, no code: a Cloudflare rate limiting rule on `/api/auth/` (Security → WAF → Rate limiting rules; check what the free plan allows). It covers the email flood and the CPU load.
 - [ ] Freeze auth features: no new login, 2FA or account flows in this app; they belong to sesame. Only fixes and security patches.
+- [ ] Keep the gap short: do 7.C and 7.D right after the account migration (sesame task 41).
 
 ## 7.B — Account export for sesame
 
