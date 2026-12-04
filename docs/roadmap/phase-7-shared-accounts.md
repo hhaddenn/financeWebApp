@@ -23,7 +23,7 @@ This app becomes an OIDC client. Its own data (transactions, categories, setting
 What is accepted until 7.D:
 
 - Unlimited password guessing on login. The email code still blocks the login itself, but a guessed password would carry over to sesame with the migrated hash.
-- Unlimited password reset emails to a known address, which also uses the Resend quota (and could block legitimate login codes).
+- Unlimited password reset emails to a known address, which also uses the Resend quota (free plan: 100 emails a day, shared with sesame). Using it up would block legitimate login codes here and sesame emails (invitations, resets) until the next day.
 - CPU load on the Pi from many login attempts (each one computes a slow password hash), shared with the other apps on the Pi.
 
 Steps:
@@ -45,7 +45,7 @@ Steps:
 - [ ] Decision (decisions log): how the React app is authenticated after the OIDC login. Recommended: the backend handles the OIDC redirect and then issues the existing JWT cookies, so the React app and the API stay unchanged. Alternative: move the API to Django sessions, as Ticktask does.
 - [ ] Backend: django-allauth `socialaccount` with the `openid_connect` provider (confidential client, PKCE, exact redirect URI). Client ID and secret come from the environment (Komodo), never from the repository. No automatic account creation for unknown people.
 - [ ] Link existing accounts by verified email on the first login, then by the OIDC `sub` from then on, with tests.
-- [ ] Frontend: the login page becomes "Sign in with sesame"; remove the register, email verification, login code, forgot password and email change pages. Logout also ends the sesame session.
+- [ ] Frontend: the login page becomes "Sign in with sesame"; remove the register, email verification, login code, forgot password and email change pages. Add a "Manage account" link to sesame. Logout only ends this app's session and leaves a marker (a cookie of this app): the next login sends `prompt=login`, so sesame asks for the password again, while the other apps stay signed in. Follow the recipe in sesame's `docs/clientes.md`.
 - [ ] Production: client registered in the production sesame, secrets in Komodo, normal release. Keep one local superuser for emergencies (sesame down).
 
 ## 7.D — Cleanup
