@@ -34,6 +34,7 @@ import { format } from "date-fns";
 import { enUS, pt } from "date-fns/locale";
 
 import { usePreferences } from "@/context/PreferencesContext";
+import { getLocale } from "@/locales/languages";
 
 export function TransactionsFilters({
 	filters,
@@ -139,7 +140,7 @@ export function TransactionsFilters({
 	const sortedVisibleSubcategories = [...visibleSubcategories].sort((a, b) =>
 		translateSubcategory(a.name).localeCompare(
 			translateSubcategory(b.name),
-			language === "pt" ? "pt-PT" : "en-US",
+			getLocale(language),
 			{ sensitivity: "base" },
 		),
 	);
@@ -155,13 +156,13 @@ export function TransactionsFilters({
 	const sortedCategories = [...visibleCategories].sort((a, b) =>
 		translateCategory(a.name).localeCompare(
 			translateCategory(b.name),
-			language === "pt" ? "pt-PT" : "en-US",
+			getLocale(language),
 			{ sensitivity: "base" },
 		),
 	);
 
 	const sortedAccounts = [...accounts].sort((a, b) =>
-		a.name.localeCompare(b.name, language === "pt" ? "pt-PT" : "en-US", {
+		a.name.localeCompare(b.name, getLocale(language), {
 			sensitivity: "base",
 		}),
 	);

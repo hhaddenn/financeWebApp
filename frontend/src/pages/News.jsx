@@ -15,6 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { getNews, markNewsAsRead } from "@/api/news";
 import { usePreferences } from "@/context/PreferencesContext";
+import { getLocale } from "@/locales/languages";
 
 import { getLocalizedNewsField } from "@/lib/newsTranslations";
 
@@ -126,9 +127,7 @@ export default function News() {
 														{new Date(
 															item.created_at,
 														).toLocaleDateString(
-															language === "pt"
-																? "pt-PT"
-																: "en-US",
+															getLocale(language),
 														)}
 													</CardDescription>
 												</div>

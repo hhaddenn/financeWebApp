@@ -22,6 +22,7 @@ import {
 import { getSettings, getCategoryPreferences } from "@/api/settings";
 import { getDashboardCategorySummary } from "@/api/dashboard";
 import { usePreferences } from "@/context/PreferencesContext";
+import { getLocale } from "@/locales/languages";
 
 const chartConfig = {
 	total: {
@@ -44,7 +45,7 @@ export function ChartPieDonutText() {
 	const selectedYear = currentDate.getFullYear();
 	const selectedMonth = currentDate.getMonth();
 
-	const locale = language === "pt" ? "pt-PT" : "en-US";
+	const locale = getLocale(language);
 
 	React.useEffect(() => {
 		const loadSettings = async () => {

@@ -24,6 +24,7 @@ import {
 import { getDashboardSummary } from "@/api/dashboard";
 import { getSettings } from "@/api/settings";
 import { usePreferences } from "@/context/PreferencesContext";
+import { getLocale } from "@/locales/languages";
 
 export function ChartBarMultiple() {
 	const { language, t } = usePreferences();
@@ -55,7 +56,7 @@ export function ChartBarMultiple() {
 
 	const currentYear = new Date().getFullYear();
 	const currentMonths = useMemo(() => {
-		const locale = language === "pt" ? "pt-PT" : "en-GB";
+		const locale = getLocale(language);
 
 		return Array.from({ length: 12 }, (_, index) => {
 			const date = new Date(2025, index, 1);
@@ -108,7 +109,7 @@ export function ChartBarMultiple() {
 						expense: Number(item.expense),
 					}));
 				} else if (period === "week") {
-					const locale = language === "pt" ? "pt-PT" : "en-GB";
+					const locale = getLocale(language);
 
 					data = summary.days.map((item) => ({
 						label: new Intl.DateTimeFormat(locale, {

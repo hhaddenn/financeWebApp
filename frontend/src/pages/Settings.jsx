@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 
 import { usePreferences } from "@/context/PreferencesContext";
 
+import { getLocale } from "@/locales/languages";
+
 import AccountSecurity from "@/components/settings/AccountSecurity";
 
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
@@ -125,7 +127,7 @@ export default function Settings() {
 	const sortedCategories = [...categories].sort((a, b) =>
 		translateCategory(a.category.name).localeCompare(
 			translateCategory(b.category.name),
-			language === "pt" ? "pt-PT" : "en-US",
+			getLocale(language),
 			{ sensitivity: "base" },
 		),
 	);
@@ -658,10 +660,9 @@ export default function Settings() {
 																			.subcategory
 																			.name,
 																	),
-																	language ===
-																		"pt"
-																		? "pt-PT"
-																		: "en-US",
+																	getLocale(
+																		language,
+																	),
 																	{
 																		sensitivity:
 																			"base",

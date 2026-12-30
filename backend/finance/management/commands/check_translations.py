@@ -1,126 +1,168 @@
-import argostranslate.package
-import argostranslate.translate
-from django.conf import settings
-from django.core.management.base import BaseCommand
+import json
 
-from finance.models import Category, Subcategory
+from django.conf import settings
+from django.core.management.base import BaseCommand, CommandError
+
+SOURCE_LANGUAGE = "en"
+CATEGORIES_FILE = settings.BASE_DIR / "finance" / "data" / "categories.json"
+
+
+def flatten_keys(data, prefix=""):
+	"""Turns {"common": {"save": "Save"}} into {"common.save": "Save"}."""
+	flat = {}
+
+	for key, value in data.items():
+		path = key if prefix == "" else prefix + "." + key
+
+		if isinstance(value, dict):
+			flat.update(flatten_keys(value, path))
+		else:
+			flat[path] = value
+
+	return flat
+
+
+def unflatten_keys(flat):
+	"""Turns {"common.save": "Save"} into {"common": {"save": "Save"}}."""
+	nested = {}
+
+	for path, value in flat.items():
+		parts = path.split(".")
+		node = nested
+
+		for part in parts[:-1]:
+			node = node.setdefault(part, {})
+
+		node[parts[-1]] = value
+
+	return nested
+
+
+def category_key(name):
+	"""Turns "Mobile Phone" into "MobilePhone", like normalizeTranslationKey in the frontend."""
+	return "".join(name.split())
 
 
 class Command(BaseCommand):
-	help = "Checks missing frontend translations"
-
-	def handle(self, *args, **options):
-		from_code = "en"
-		to_code = "pt"
-
-		# Download and install Argos Translate package
-		argostranslate.package.update_package_index()
-		available_packages = argostranslate.package.get_available_packages()
-		package_to_install = next(
-			filter(
-				lambda x: x.from_code == from_code and x.to_code == to_code,
-				available_packages,
-			)
-		)
-		argostranslate.package.install_from_path(package_to_install.download())
-
-		parent = settings.BASE_DIR.parent
-		frontend = parent / "frontend"
-		locales = frontend / "src" / "locales"
-		languages = ["pt", "en"]
-
-		for language in languages:
-			self.check_language(language, locales, options["fix"])
+	help = "Reports frontend translation keys missing from each language."
 
 	def add_arguments(self, parser):
-		parser.add_argument("--fix", action="store_true")
+		parser.add_argument(
+			"--fix",
+			action="store_true",
+			help="Add the missing keys to each language file.",
+		)
+		parser.add_argument(
+			"--language",
+			help="Create a new language file, e.g. --language fr.",
+		)
 
-	def check_language(self, language, locales, fix):
-		files = list(locales.glob(language + ".js"))
-		if files:
-			file = files[0]
-		else:
-			self.stdout.write(f"The file {language}.js does not exist")
+	def handle(self, *args, **options):
+		locales = settings.BASE_DIR.parent / "frontend" / "src" / "locales"
+		source = flatten_keys(self.load(locales / f"{SOURCE_LANGUAGE}.json"))
+		self.check_categories(source)
+
+		language = options["language"]
+		fix = bool(options["fix"] or language)
+
+		if language:
+			new_file = locales / f"{language}.json"
+
+			if new_file.exists():
+				raise CommandError(f"{new_file.name} already exists.")
+
+			self.install_model(language)
+			self.save(new_file, {})
+
+		for file in sorted(locales.glob("*.json")):
+			if file.stem == SOURCE_LANGUAGE:
+				continue
+
+			target = flatten_keys(self.load(file))
+			missing = [key for key in source if key not in target]
+
+			self.stdout.write(f"{file.stem}: {len(missing)} missing keys")
+			for key in missing:
+				self.stdout.write(f"  - {key}")
+
+			if fix and missing:
+				self.install_model(file.stem)
+				for key in missing:
+					target[key] = self.translate(source[key], file.stem)
+
+				ordered = {key: target[key] for key in source if key in target}
+				extra = {
+					key: value for key, value in target.items() if key not in source
+				}
+				ordered.update(extra)
+
+				self.save(file, unflatten_keys(ordered))
+				self.stdout.write(
+					f"{file.stem}: wrote {len(missing)} keys to {file.name}"
+				)
+
+	def load(self, path):
+		return json.loads(path.read_text(encoding="utf-8"))
+
+	def check_categories(self, source):
+		"""Reports seeded categories and subcategories with no key in the source language."""
+		keys = []
+
+		for category in self.load(CATEGORIES_FILE):
+			keys.append(f"categories.{category_key(category['name'])}")
+
+			for subcategory in category["subcategories"]:
+				keys.append(f"subcategories.{category_key(subcategory['name'])}")
+
+		keys = list(dict.fromkeys(keys))
+
+		missing = [key for key in keys if key not in source]
+
+		self.stdout.write(f"{SOURCE_LANGUAGE}: {len(missing)} missing category keys")
+		for key in missing:
+			self.stdout.write(f"  - {key}")
+
+	def save(self, path, data):
+		text = json.dumps(data, indent="\t", ensure_ascii=False)
+		path.write_text(text + "\n", encoding="utf-8")
+
+	def install_model(self, language):
+		"""Downloads the Argos model for SOURCE_LANGUAGE -> language if it is missing."""
+		try:
+			import argostranslate.package
+		except ImportError as error:
+			raise CommandError(
+				"Argos Translate is not installed. "
+				"Run: pip install -r requirements-translations.txt"
+			) from error
+
+		installed = argostranslate.package.get_installed_packages()
+		if any(
+			package.from_code == SOURCE_LANGUAGE and package.to_code == language
+			for package in installed
+		):
 			return
-		file_text = file.read_text()
-		self.check_missing(Category, file_text, language, fix, file)
-		self.check_missing(Subcategory, file_text, language, fix, file)
 
-	def find_missing_translations(self, objects, translations):
-		missing = []
-		for item in objects:
-			if item.name.replace(" ", "") not in translations:
-				missing.append(item.name)
-		return missing
-
-	def parse_translations(self, file_text, block_name):
-		begin_block = file_text.find(f"{block_name}: {{")
-		translations = {}
-		if begin_block != -1:
-			open_block = file_text.find("{", begin_block) + 1
-			close_block = file_text.find("}", open_block)
-			block = file_text[open_block:close_block]
-			block_values = block.split(",")
-			for item in block_values:
-				if item.strip() == "":
-					continue
-				key_value = item.split(":")
-				key = key_value[0].strip()
-				value = key_value[1].strip().strip("'")
-				translations.update({key: value})
-			return translations, True, close_block
-		else:
-			if block_name == "categories":
-				open_block = file_text.find("settings: {")
-				close_block = file_text.find("}", open_block)
-			if block_name == "subcategories":
-				open_block = file_text.find("categories: {")
-				close_block = file_text.find("}", open_block)
-			return translations, False, close_block
-
-	def check_missing(self, object_model, file_text, language, fix, file):
-		block_name = object_model.__name__.lower().replace("y", "ies")
-		translation, block_exists, close_block = self.parse_translations(
-			file_text, block_name
+		self.stdout.write(f"Downloading the {SOURCE_LANGUAGE} -> {language} model...")
+		argostranslate.package.update_package_index()
+		available = argostranslate.package.get_available_packages()
+		model = next(
+			(
+				package
+				for package in available
+				if package.from_code == SOURCE_LANGUAGE and package.to_code == language
+			),
+			None,
 		)
-		missing_translation = self.find_missing_translations(
-			object_model.objects.all(), translation
-		)
-		if block_exists:
-			self.stdout.write(
-				str(len(missing_translation))
-				+ f" missing {block_name} "
-				+ language.upper()
-				+ " translation"
+
+		if model is None:
+			raise CommandError(
+				f"Argos has no model for {SOURCE_LANGUAGE} -> {language}."
 			)
-			for missing in missing_translation:
-				self.stdout.write("-" + missing)
-			if fix and missing_translation:
-				new_translations = ""
-				for missing in missing_translation:
-					new_translations += f"      {missing.replace(' ', '')}: '{self.translate(missing, language)}',\n"
-				before = file_text[:close_block]
-				after = file_text[close_block:]
-				file_text = before + new_translations + after
-				file.write_text(file_text)
 
-		else:
-			self.stdout.write(f"The block {block_name.capitalize()} does not exist")
-			if fix:
-				new_block = f"\n    {block_name}: {{\n"
-				for missing in missing_translation:
-					new_block += f"      {missing.replace(' ', '')}: '{self.translate(missing, language)}',\n"
-				new_block += "  },\n"
-				before = file_text[: close_block + 2]
-				after = file_text[close_block + 2 :]
-				file_text = before + new_block + after
-				file.write_text(file_text)
+		argostranslate.package.install_from_path(model.download())
 
 	def translate(self, text, language):
-		source_language = "en"
-		translatedText = text
-		if language != "en":
-			translatedText = argostranslate.translate.translate(
-				text, source_language, language
-			)
-		return translatedText
+		import argostranslate.translate
+
+		return argostranslate.translate.translate(text, SOURCE_LANGUAGE, language)

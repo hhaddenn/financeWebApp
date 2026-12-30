@@ -49,6 +49,7 @@ import { getTransactions, deleteTransaction } from "@/api/transactions";
 import { iconMap } from "@/lib/icons";
 import { TransactionDialog } from "@/components/transactions/TransactionDialog";
 import { usePreferences } from "@/context/PreferencesContext";
+import { getLocale } from "@/locales/languages";
 
 export function DataTable({ refreshVersion }) {
 	const { language, t, translateCategory, translateSubcategory } =
@@ -64,7 +65,7 @@ export function DataTable({ refreshVersion }) {
 	// Transaction selected for deletion
 	const [transactionToDelete, setTransactionToDelete] = React.useState(null);
 
-	const locale = language === "pt" ? "pt-PT" : "en-US";
+	const locale = getLocale(language);
 
 	const getDateFilters = (selectedPeriod) => {
 		const now = new Date();

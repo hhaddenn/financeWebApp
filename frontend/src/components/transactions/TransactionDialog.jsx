@@ -53,6 +53,7 @@ import { getAccounts } from "@/api/accounts";
 import { EntityIcon } from "@/components/transactions/EntityIcon";
 
 import { usePreferences } from "@/context/PreferencesContext";
+import { getLocale } from "@/locales/languages";
 
 import { buildTransactionPayload } from "@/utils/transactionPayload";
 
@@ -217,7 +218,7 @@ export function TransactionDialog({
 					return;
 				}
 
-				const sortLocale = language === "pt" ? "pt-PT" : "en-US";
+				const sortLocale = getLocale(language);
 
 				const sortedAccounts = Array.isArray(accountsData)
 					? [...accountsData].sort((a, b) =>
@@ -363,7 +364,7 @@ export function TransactionDialog({
 	const sortedVisibleCategories = [...visibleCategories].sort((a, b) =>
 		translateCategory(a.name).localeCompare(
 			translateCategory(b.name),
-			language === "pt" ? "pt-PT" : "en-US",
+			getLocale(language),
 			{ sensitivity: "base" },
 		),
 	);
@@ -458,7 +459,7 @@ export function TransactionDialog({
 		(a, b) =>
 			translateSubcategory(a.name).localeCompare(
 				translateSubcategory(b.name),
-				language === "pt" ? "pt-PT" : "en-US",
+				getLocale(language),
 				{ sensitivity: "base" },
 			),
 	);
