@@ -33,7 +33,7 @@ Also: [Development workflow](roadmap/workflow.md) (rules for every phase) and [D
 **Then:** Phase 8 — Monitoring and Off-Site Backups, after the account migration  
 **Future:** Phase 6 — Budgets, Monthly Reports, CSV/Excel, and Vehicle Management
 
-**Immediate next action:** 7.B: the `export_accounts` management command (sesame task 38).
+**Immediate next action:** 7.B1: the `export_accounts` management command (sesame task 38).
 
 **When Phase 5 resumes:** 5.C: the `check_translations` script is complete (missing keys, seeded categories, `--fix` with Argos, `--language` for new files). Next 5.C item: support new languages in the app (one shared list of languages instead of `pt`/`en` hard-coded in the backend and about 20 frontend files).
 
@@ -43,18 +43,14 @@ Also: [Development workflow](roadmap/workflow.md) (rules for every phase) and [D
 
 ## Open items
 
-| Phase | Item                                                                        | When                                 |
-| ----- | --------------------------------------------------------------------------- | ------------------------------------ |
-| 4.5   | Verify the first nightly run on the Stack worker (`financewebapp-celery-1`) | October 31, 2026                     |
-| 4.5   | Find out why Komodo recreated `db` and `redis` during the deploy            | When the deploy log is read          |
-| 4.5   | Confirm whether "Update available" runs the pre-deploy                      | Next release                         |
-| 4.5   | Host cleanup, cleanup PR and new `docs/deployment-rollback.md`              | After a few days of observation      |
-| 5     | 5.C: support new languages in the app (shared language list)                | When Phase 5 resumes                 |
-| 7     | 7.A: optional Cloudflare rate limiting rule on `/api/auth/` (no code)       | When convenient                      |
-| 7     | 7.B: `export_accounts` command (sesame task 38)                             | Next code task                       |
-| 7     | 7.C: this app as an OIDC client                                             | Ready before migration day           |
-| 7     | Migration day, with the 7.C release (sesame task 41)                        | After the rehearsal (sesame task 40) |
-| 7     | 7.D: remove the old login                                                   | One week after migration day         |
-| 8     | 8.A–8.C: uptime alert, background task alert, off-site backups              | After migration day                  |
+| Phase | Item                                                                        | When                            |
+| ----- | --------------------------------------------------------------------------- | ------------------------------- |
+| 4.5   | Verify the first nightly run on the Stack worker (`financewebapp-celery-1`) | October 31, 2026                |
+| 4.5   | Find out why Komodo recreated `db` and `redis` during the deploy            | When the deploy log is read     |
+| 4.5   | Confirm whether "Update available" runs the pre-deploy                      | Next release                    |
+| 4.5   | Host cleanup, cleanup PR and new `docs/deployment-rollback.md`              | After a few days of observation |
+| 5     | 5.C: support new languages in the app (shared language list)                | When Phase 5 resumes            |
+| 7     | Next: 7.B1, `export_accounts` command (sesame task 38)                      | Now                             |
+| 8     | Next: 8.A1, `/health/ready/` endpoint                                       | After migration day             |
 
-The details and checkboxes for each item live in the phase file.
+Phases 7 and 8 show only their next task here. The full task tables, with estimates and actual times, and the details of every item live in the phase files.
