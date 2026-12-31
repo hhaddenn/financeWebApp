@@ -3,7 +3,7 @@
 ## Git and Deployment
 
 1. Implement and validate changes locally.
-2. Commit to `test`.
+2. Commit to a short-lived branch created from an up-to-date `main`, one per task, named after the work (`feat/export-accounts`, `docs/roadmap-task-tables`). Delete it after the merge.
 3. Push to GitHub.
 4. Open a Pull Request into `main`.
 5. Run required checks.

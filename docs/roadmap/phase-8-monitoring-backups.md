@@ -18,29 +18,86 @@ Know when something stops working without having to look, and survive losing the
 - The 4.5 host cleanup step that changes `FINANCEAPP_REPO_DIR`, before 8.C: the backup must run from the clone that stays.
 - Accounts that already exist for sesame: UptimeRobot, healthchecks.io and Cloudflare R2.
 
+## Estimates
+
+Same method as [Phase 7](phase-7-shared-accounts.md#estimates). sesame did the same work in 1 h for the uptime alert (36) and 1 h for the off-site backups (36b). The totals here are higher because this app also has Celery, media files, checksums to add and its own backup scripts, and because small tasks are rounded up.
+
+| Part      | Estimate  |
+| --------- | --------- |
+| 8.A       | 2 h       |
+| 8.B       | 3 h       |
+| 8.C       | 4.5 h     |
+| **Total** | **9.5 h** |
+
 ## 8.A — Uptime alert
 
-- [ ] Add `/health/ready/`: runs `SELECT 1` and answers `503` when the database does not respond, with tests. No details in the response, because it is public.
-- [ ] Keep the container healthcheck on `/health/`, so a database failure does not mark the backend as unhealthy.
-- [ ] UptimeRobot monitors, every 5 minutes: `/health/ready/` on the API host, and the frontend host.
-- [ ] Test the alert by stopping the database for a few minutes at a quiet hour (production step, needs approval), and confirm both emails: down and back up.
-- [ ] Document what to do when an alert arrives.
+| #    | Task                                                           | Priority | Estimate | Actual | Status |
+| ---- | -------------------------------------------------------------- | -------- | -------- | ------ | ------ |
+| 8.A1 | `/health/ready/` endpoint that checks the database, with tests | Must     | 1 h      |        | to do  |
+| 8.A2 | UptimeRobot monitors for the API and the frontend              | Must     | 0.5 h    |        | to do  |
+| 8.A3 | Test the alert and document what to do when it arrives         | Must     | 0.5 h    |        | to do  |
+
+### 8.A1
+
+- Runs `SELECT 1` and answers `503` when the database does not respond. No details in the response, because it is public.
+- The container healthcheck stays on `/health/`, so a database failure does not mark the backend as unhealthy.
+
+### 8.A2
+
+Every 5 minutes: `/health/ready/` on the API host, and the frontend host.
+
+### 8.A3
+
+Stop the database for a few minutes at a quiet hour (production step, needs approval), and confirm both emails: down and back up.
 
 ## 8.B — Background task alert
 
-- [ ] The daily Celery tasks ping healthchecks.io when they finish well. A day without a ping sends an email. This covers Beat, the worker and Redis at once.
-- [ ] The ping URL comes from the environment and is optional (development and CI have none). A failed ping never fails the task. With tests.
+| #    | Task                                                           | Priority | Estimate | Actual | Status |
+| ---- | -------------------------------------------------------------- | -------- | -------- | ------ | ------ |
+| 8.B1 | The daily Celery tasks ping healthchecks.io, with tests        | Must     | 2 h      |        | to do  |
+| 8.B2 | Create the check, set the URL in production and test the alert | Must     | 1 h      |        | to do  |
+
+### 8.B1
+
+- The tasks ping when they finish well. A day without a ping sends an email. This covers Beat, the worker and Redis at once.
+- The ping URL comes from the environment and is optional (development and CI have none). A failed ping never fails the task.
 
 ## 8.C — Encrypted off-site backups
 
-- [ ] After the local backup, encrypt the database dump and the media archive with `age` and upload them to Cloudflare R2. The local backup and its 14 days stay as they are, and a failed upload never removes the local copy.
-- [ ] Separate from sesame: own bucket (European Union, no public access), own R2 credential limited to that bucket, own `age` key pair.
-- [ ] The private key lives only in the password manager: never on the Pi, in Komodo, in R2 or in the repository.
-- [ ] Bucket lock of 30 days, so that not even the Pi's credential can delete a copy, and a lifecycle rule that removes copies after that. Check the expected size against the R2 free plan.
-- [ ] healthchecks.io alert when a day passes without a backup made **and** uploaded.
-- [ ] Add SHA-256 checksums to `scripts/backup.sh`. The README says that backups have them, but only the older `ops/backup-db.sh` creates them. Remove that script if nothing uses it.
-- [ ] Test a restore using only what is outside the Pi (R2 copy and password manager), in a throwaway PostgreSQL, and compare the row counts with production.
-- [ ] Document the restore, including after losing the Pi, and which secrets it needs.
+| #    | Task                                                                      | Priority | Estimate | Actual | Status |
+| ---- | ------------------------------------------------------------------------- | -------- | -------- | ------ | ------ |
+| 8.C1 | R2 bucket, credential and `age` key pair, separate from sesame            | Must     | 0.5 h    |        | to do  |
+| 8.C2 | Encrypt and upload the database dump and the media after the local backup | Must     | 1 h      |        | to do  |
+| 8.C3 | healthchecks.io alert for a missing backup, tested                        | Must     | 0.5 h    |        | to do  |
+| 8.C4 | SHA-256 checksums in `scripts/backup.sh`                                  | Should   | 0.5 h    |        | to do  |
+| 8.C5 | Test a restore using only what is outside the Pi                          | Must     | 1 h      |        | to do  |
+| 8.C6 | Document the restore                                                      | Must     | 1 h      |        | to do  |
+
+### 8.C1
+
+- Own bucket (European Union, no public access) and own R2 credential limited to that bucket.
+- The private key lives only in the password manager: never on the Pi, in Komodo, in R2 or in the repository.
+- Bucket lock of 30 days, so that not even the Pi's credential can delete a copy, and a lifecycle rule that removes copies after that. Check the expected size against the R2 free plan.
+
+### 8.C2
+
+Encrypted with `age` and uploaded to Cloudflare R2. The local backup and its 14 days stay as they are, and a failed upload never removes the local copy.
+
+### 8.C3
+
+Alerts when a day passes without a backup made **and** uploaded.
+
+### 8.C4
+
+The README says that backups have checksums, but only the older `ops/backup-db.sh` creates them. Remove that script if nothing uses it.
+
+### 8.C5
+
+R2 copy and password manager only, in a throwaway PostgreSQL. Compare the row counts with production.
+
+### 8.C6
+
+Including after losing the Pi, and which secrets it needs.
 
 ## Out of scope
 
