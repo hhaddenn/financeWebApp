@@ -39,7 +39,7 @@ Improve production reliability, deployment safety, container management, and rec
 - [x] Store credentials and private server configuration outside Git.
 - [x] Close the backup task.
 
-**Explicit decision:** No off-device backup storage is planned.
+**Explicit decision:** No off-device backup storage is planned. Replaced on December 31, 2026: see [Phase 8](phase-8-monitoring-backups.md).
 
 ## 4.2 — Docker, Volumes, Security, and Komodo
 
